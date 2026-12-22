@@ -518,7 +518,7 @@
           </div>
           <p class="lead">
             클릭리스 사용 승인을 받은 전국 치과 병·의원
-            <b id="clTotal">60</b>곳입니다. 방문 전에 병원에 전화해 클릭리스
+            <b id="clTotal">122</b>곳입니다. 방문 전에 병원에 전화해 클릭리스
             처방 상담이 되는지 확인해 주세요.
           </p>
         </div>
@@ -532,18 +532,33 @@
           />
           <span class="cl-count" id="clCount"></span>
         </label>
-        <div class="cl-group">
-          <h3>처방 진행 중인 치과 <small id="clRxN"></small></h3>
-          <div class="cl-grid" id="clRx"></div>
-        </div>
-        <div class="cl-group">
-          <h3>처방 가능한 치과 <small id="clOkN"></small></h3>
-          <div class="cl-grid" id="clOk"></div>
+        <div class="cl-list" id="clList" tabindex="-1">
+          <div class="cl-group">
+            <h3>처방 진행 중인 치과 <small id="clRxN"></small></h3>
+            <div class="cl-grid" id="clRx"></div>
+          </div>
+          <div class="cl-group">
+            <h3>처방 가능한 치과 <small id="clOkN"></small></h3>
+            <div class="cl-grid" id="clOk"></div>
+          </div>
+          <div class="cl-fade">
+            <button
+              type="button"
+              class="cl-more"
+              id="clMore"
+              aria-label="전체 병원 보기"
+              aria-controls="clList"
+              aria-expanded="false"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 9.5l6 6 6-6" />
+              </svg>
+            </button>
+          </div>
         </div>
         <p class="cl-note">
-          2026년 10월 20일 기준 · 클릭리스 의료진 관리 시스템에 사용 승인된
-          의료기관. 우리 병원이 목록에 없거나 정보 수정이 필요하면 아래 ‘병원
-          도입 문의’로 알려 주세요.
+          2026년 12월 22일 기준 · 클릭리스 의료진 관리 시스템에 사용 승인된
+          의료기관.
         </p>
       </div>
     </section>

@@ -1016,6 +1016,92 @@ nav .wrap {
   white-space: nowrap;
 }
 
+.cl-list {
+  position: relative;
+  outline: none;
+}
+
+.cl-list.folded,
+.cl-list.opening {
+  overflow: hidden;
+}
+
+.cl-list.folded {
+  height: 552px; /* 여섯째 줄 카드 바로 아래 빈틈에서 자른다 */
+  margin-bottom: 24px;
+}
+
+.cl-list.opening {
+  transition: height 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 목록 아래쪽에 붙어 있어 펼칠 때 목록과 함께 아래로 내려가며 사라진다 */
+.cl-fade {
+  display: none;
+  position: absolute;
+  inset: auto 0 0;
+  height: 240px;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 28px;
+  background: linear-gradient(to bottom, transparent, var(--bg-soft) 85%);
+  pointer-events: none;
+}
+
+.cl-list.folded .cl-fade,
+.cl-list.opening .cl-fade {
+  display: flex;
+}
+
+.cl-list.opening .cl-fade {
+  opacity: 0;
+  transition: opacity 0.5s ease 0.4s;
+}
+
+.cl-more {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid var(--line);
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--brand);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  pointer-events: auto;
+  transition:
+    transform 0.2s,
+    border-color 0.2s;
+}
+
+.cl-more:hover {
+  transform: translateY(3px);
+  border-color: var(--brand);
+}
+
+.cl-more:focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: 3px;
+}
+
+.cl-more svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cl-list.opening,
+  .cl-list.opening .cl-fade {
+    transition: none;
+  }
+}
+
 .cl-group {
   margin-bottom: 34px;
 }
@@ -1075,17 +1161,21 @@ nav .wrap {
   border-color: color-mix(in srgb, var(--brand) 45%, var(--line));
 }
 
+/* 점을 왼쪽에 고정해 이름이 두 줄이 되어도 첫 줄 옆에 남게 한다 */
+.cl-card.rx b {
+  position: relative;
+  padding-left: 15px;
+}
+
 .cl-card.rx b::before {
   content: "";
-  display: inline-block;
+  position: absolute;
+  left: 0;
+  top: calc(0.5lh - 3.5px);
   width: 7px;
   height: 7px;
   border-radius: 50%;
   background: var(--brand);
-  margin-right: 8px;
-  vertical-align: middle;
-  position: relative;
-  top: -1px;
 }
 
 .cl-empty {
